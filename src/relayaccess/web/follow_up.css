@@ -1,0 +1,64 @@
+.rail-link {
+  display: block;
+  text-decoration: none;
+  color: var(--brown);
+  font: 600 .85rem var(--font-doc);
+  padding: .77rem .32rem;
+  border-block-end: 1px dotted #b89c77;
+}
+.rail-link[aria-current="true"] {
+  text-decoration: underline 3px var(--underline);
+  text-underline-offset: .42rem;
+}
+.fu-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(260px, .7fr);
+  gap: 1rem 2rem;
+  padding-top: 1.4rem;
+}
+.fu-content h3 {
+  font-size: .95rem;
+  margin: 1.2rem 0 .4rem;
+  color: var(--ink-soft);
+}
+.fu-box:empty::after {
+  content: "暂无内容";
+  color: var(--ink-soft);
+  font-size: .85rem;
+}
+.fu-list, .fu-quote-list, .fu-candidate-list, .fu-transcript-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: .8rem;
+}
+.fu-item, .fu-quote, .fu-candidate, .fu-turn {
+  background: var(--fiber);
+  border: 1px solid var(--crease);
+  padding: .8rem 1rem;
+}
+.fu-question { margin: 0 0 .35rem; font-size: 1rem; }
+.fu-wording { margin: .2rem 0; font-weight: 600; }
+.fu-rationale { margin: .2rem 0 .6rem; color: var(--ink-soft); font-size: .85rem; }
+.fu-actions { display: flex; gap: .6rem; }
+.fu-answer {
+  border: 1px solid var(--brown);
+  background: var(--brown);
+  color: var(--fiber);
+  padding: .45rem .8rem;
+  font: 700 .8rem var(--font-doc);
+  cursor: pointer;
+}
+.fu-answer:hover { background: #7b3215; }
+.fu-handoff {
+  background: var(--tint);
+  border-left: 4px solid var(--underline);
+  padding: .8rem 1rem;
+  font-weight: 600;
+}
+.fu-empty { color: var(--ink-soft); font-size: .85rem; }
+.fu-quote-title { display: block; margin-bottom: .3rem; }
+.fu-quote-script { margin: .3rem 0; }
+.fu-quote-meta { color: var(--ink-soft); word-break: break-all; }
+.fu-candidate, .fu-turn { font-size: .85rem; }

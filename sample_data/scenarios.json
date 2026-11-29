@@ -40,6 +40,17 @@
       "expected": [
         "PAY-25@华东服务#1"
       ]
+    },
+    {
+      "id": "followup",
+      "label": "杭州家宽 · 楼内检修后仍断网待追问",
+      "speech": "家里断网，楼道施工 building maintenance 之后就上不了网",
+      "market": "杭州",
+      "plan": "家宽",
+      "channel": "电话",
+      "audience": "住宅客户",
+      "locale": "中英混用",
+      "at": "2026-11-29T11:05:00+08:00"
     }
   ],
   "phrasebook": [
@@ -75,6 +86,22 @@
         "楼道施工",
         "building maintenance",
         "物业施工"
+      ]
+    },
+    {
+      "concept": "室内布线",
+      "phrases": [
+        "室内布线",
+        "墙内网线",
+        "inside wiring"
+      ]
+    },
+    {
+      "concept": "楼宇总闸",
+      "phrases": [
+        "楼宇总闸",
+        "楼层电闸",
+        "floor breaker"
       ]
     }
   ],
@@ -449,6 +476,182 @@
       ],
       "ready_for_call": true,
       "script": "请登录官方营业厅检查代扣绑定状态，再选择解绑或重新绑定。"
+    },
+    {
+      "key": "BND-518",
+      "title": "楼内检修后的入户线复测",
+      "seq": 1,
+      "cohort": "华东服务",
+      "announce": "2026-09-02T08:00:00+08:00",
+      "effective": "2026-09-03T00:00:00+08:00",
+      "scope": {
+        "markets": {
+          "allow": [
+            "杭州",
+            "宁波"
+          ]
+        },
+        "plans": {
+          "allow": [
+            "家宽"
+          ]
+        },
+        "channels": {
+          "allow": [
+            "电话",
+            "在线"
+          ]
+        },
+        "audiences": {
+          "allow": [
+            "住宅客户"
+          ]
+        }
+      },
+      "examples": [
+        "楼道施工后断网 building maintenance",
+        "室内布线复测"
+      ],
+      "concepts": [
+        "楼内检修",
+        "室内布线"
+      ],
+      "ready_for_call": true,
+      "script": "楼内检修结束后请先保持原有室内布线，我们将安排装维复测入户线并回填工单。",
+      "confirm_before_reading": [
+        "室内布线"
+      ]
+    },
+    {
+      "key": "BND-520",
+      "title": "楼宇总闸与室内布线联合排查",
+      "seq": 1,
+      "cohort": "华东服务",
+      "announce": "2026-09-02T08:00:00+08:00",
+      "effective": "2026-09-03T00:00:00+08:00",
+      "scope": {
+        "markets": {
+          "allow": [
+            "杭州",
+            "宁波"
+          ]
+        },
+        "plans": {
+          "allow": [
+            "家宽"
+          ]
+        },
+        "channels": {
+          "allow": [
+            "电话",
+            "在线"
+          ]
+        },
+        "audiences": {
+          "allow": [
+            "住宅客户"
+          ]
+        }
+      },
+      "examples": [
+        "楼道施工后断网 楼层电闸 室内布线",
+        "floor breaker inside wiring"
+      ],
+      "concepts": [
+        "楼内检修",
+        "楼宇总闸",
+        "室内布线"
+      ],
+      "ready_for_call": true,
+      "script": "请先确认楼宇总闸已恢复，再检查室内布线是否被施工改动，两项均正常后由装维上门。",
+      "confirm_before_reading": [
+        "楼宇总闸",
+        "室内布线"
+      ]
+    },
+    {
+      "key": "BND-900",
+      "title": "施工次日才发布的临时方案",
+      "seq": 1,
+      "cohort": "华东服务",
+      "announce": "2026-11-30T08:00:00+08:00",
+      "effective": "2026-11-30T08:00:00+08:00",
+      "scope": {
+        "markets": {
+          "allow": [
+            "杭州",
+            "宁波"
+          ]
+        },
+        "plans": {
+          "allow": [
+            "家宽"
+          ]
+        },
+        "channels": {
+          "allow": [
+            "电话",
+            "在线"
+          ]
+        },
+        "audiences": {
+          "allow": [
+            "住宅客户"
+          ]
+        }
+      },
+      "examples": [
+        "楼道施工后断网 building maintenance"
+      ],
+      "concepts": [
+        "楼内检修"
+      ],
+      "ready_for_call": true,
+      "script": "来电之后才发布，原时点回放不得引用。"
+    },
+    {
+      "key": "BND-612",
+      "title": "商企专线施工排障（越权样例）",
+      "seq": 1,
+      "cohort": "华东服务",
+      "announce": "2026-09-02T08:00:00+08:00",
+      "effective": "2026-09-03T00:00:00+08:00",
+      "scope": {
+        "markets": {
+          "allow": [
+            "杭州",
+            "宁波"
+          ]
+        },
+        "plans": {
+          "allow": [
+            "商宽"
+          ]
+        },
+        "channels": {
+          "allow": [
+            "电话",
+            "在线"
+          ]
+        },
+        "audiences": {
+          "allow": [
+            "企业联络人"
+          ]
+        }
+      },
+      "examples": [
+        "楼道施工后断网 building maintenance"
+      ],
+      "concepts": [
+        "楼内检修",
+        "室内布线"
+      ],
+      "ready_for_call": true,
+      "script": "商企专线凭据 CORP-LINK-7，住宅客户不得口播。",
+      "confirm_before_reading": [
+        "室内布线"
+      ]
     }
   ],
   "reviews": [

@@ -14,6 +14,7 @@
 | M4 跨语混合召回 | 分别计算口语字符覆盖和领域词条交集 | `relayaccess.bilingual_recall.run` | `src/relayaccess/bilingual_recall/service.py` `src/relayaccess/bilingual_recall/contracts.py` `src/relayaccess/bilingual_recall/language_lanes.py` | `tests/test_bilingual_recall.py` |
 | M5 信心分与坐席澄清 | 依据实际标注核验融合分，低证据时建议追问 | `relayaccess.answer_selection.run` | `src/relayaccess/answer_selection/service.py` `src/relayaccess/answer_selection/contracts.py` `src/relayaccess/answer_selection/calibration.py` | `tests/test_answer_selection.py` |
 | M6 口播证据与交班摘要 | 复核权限裁剪和证据版本后输出话术及追问 | `relayaccess.support_proof.run` | `src/relayaccess/support_proof/service.py` `src/relayaccess/support_proof/contracts.py` `src/relayaccess/support_proof/record.py` | `tests/test_support_proof.py` |
+| M7 来电追问工作台 | 证据不足时选一条追问，答复后重算口播或转人工 | `relayaccess.follow_up.build_state` | `src/relayaccess/follow_up/service.py` `src/relayaccess/follow_up/ranking.py` `src/relayaccess/follow_up/probe.py` `src/relayaccess/follow_up/outcomes.py` | `tests/test_follow_up.py` |
 
 ## 陷阱登记
 
@@ -24,6 +25,9 @@
 | TRAP-53 | 无关长短话术混批 | 同一脚本相似分随候选文档改变 | 逐脚本和来电脱钩计算向量范数 | `src/relayaccess/bilingual_recall/language_lanes.py` | `tests/test_bilingual_recall.py::test_sequence_batch_cannot_shift_target_scores` |
 | TRAP-44 | 关键词看似高相似但未确认症状 | 置信度很高就直接照读脚本 | 历史质量校准与症状拒识双重门槛 | `src/relayaccess/answer_selection/calibration.py` | `tests/test_answer_selection.py::test_out_of_domain_high_lexical_refuses` |
 | TRAP-43 | 复核集合无正例 | 混算召回率抬高平均值 | 单列无已验正例和未知召回率 | `src/relayaccess/support_proof/record.py` | `tests/test_support_proof.py::test_empty_expectation_is_undefined` |
+| TRAP-61 | 越权公告混入追问选题 | 把客户无权使用的公告症状当作追问，口播暴露内部凭据 | 追问候选只取自权限阶段裁剪后的授权集合，越权与未获准公告不参与选题 | `src/relayaccess/follow_up/probe.py` | `tests/test_follow_up.py::test_out_of_scope_bulletin_never_enters_question_pool` |
+| TRAP-62 | 客户否认后仍追问同一症状 | 依赖被否定症状的公告继续留在口播候选，反复纠缠客户 | 否定症状从追问池移除，依赖公告退出口播；无可问即转人工 | `src/relayaccess/follow_up/ranking.py` | `tests/test_follow_up.py::test_denied_symptom_removes_dependent_bulletins_from_reading_pool` |
+| TRAP-63 | 只按词面相似选追问 | 选了答没有就无路可走的症状，单次追问浪费在低覆盖问题上 | 对每个症状预演答有/答无两侧仍可指引的公告数，结合首选公告针对性排序 | `src/relayaccess/follow_up/ranking.py` | `tests/test_follow_up.py::test_question_ranking_combines_guidance_on_both_branches` |
 
 ## 对账与不变量
 

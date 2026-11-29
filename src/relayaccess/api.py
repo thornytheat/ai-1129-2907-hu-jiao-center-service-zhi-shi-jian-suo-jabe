@@ -6,17 +6,24 @@ from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
 
 from .presentation import export_run
+from .follow_up.api import router as follow_up_router
 from .scenarios import UnknownScenario, choices
 from .workflow import NAME, replay
 
 app = FastAPI(title=NAME, version='1.0.0')
 WEB = Path(__file__).parent / 'web'
 app.mount('/static', StaticFiles(directory=WEB), name='static')
+app.include_router(follow_up_router)
 
 
 @app.get('/', include_in_schema=False)
 def desk():
     return FileResponse(WEB / 'index.html')
+
+
+@app.get('/follow-up', include_in_schema=False)
+def follow_up_desk():
+    return FileResponse(WEB / 'follow_up.html')
 
 
 @app.get('/healthz')

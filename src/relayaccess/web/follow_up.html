@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>来电追问工作台</title>
+<link rel="stylesheet" href="/static/desk.css">
+<link rel="stylesheet" href="/static/follow_up.css">
+<script defer src="/static/follow_up.js"></script>
+</head>
+<body><div class="desk">
+  <aside class="rail">
+    <a href="/" class="brand">SERVICE / RELAY</a>
+    <nav id="module-links" aria-label="业务模块">
+      <a href="/" class="rail-link">回放工作台</a>
+      <a href="/follow-up" class="rail-link" aria-current="true">追问工作台</a>
+      <a href="/docs" class="rail-link">接口文档</a>
+    </nav>
+  </aside>
+  <div class="work">
+    <header class="mast">
+      <div><p class="eyebrow">证据不足来电 · 单次追问选题</p><h1>来电追问工作台</h1></div>
+      <form id="fu-form" class="controls">
+        <label>业务场景<select id="fu-scenario" disabled></select></label>
+        <button type="submit">重建会话</button>
+        <button id="fu-reset" type="button">清空答复</button>
+      </form>
+    </header>
+    <main class="fu-content">
+      <section class="panel primary" aria-labelledby="fu-title">
+        <h2 id="fu-title">首选追问与选题依据</h2>
+        <p id="fu-summary" class="stage-summary">正在读取业务场景…</p>
+        <dl class="kpis" id="fu-metrics" aria-label="会话指标">
+          <div class="datum"><dt>授权候选</dt><dd id="fu-metric-candidates">0</dd></div>
+          <div class="datum"><dt>可追问症状</dt><dd id="fu-metric-questions">0</dd></div>
+          <div class="datum"><dt>获准口播</dt><dd id="fu-metric-quotes">0</dd></div>
+          <div class="datum"><dt>转人工</dt><dd id="fu-metric-handoff">0</dd></div>
+        </dl>
+        <div id="fu-questions" class="fu-box"></div>
+      </section>
+      <section class="panel secondary" aria-labelledby="fu-quote-title">
+        <h2 id="fu-quote-title">获准原话</h2>
+        <div id="fu-quotes" class="fu-box"></div>
+        <h3>答复记录</h3>
+        <div id="fu-transcript" class="fu-box"></div>
+        <h3>候选公告状态</h3>
+        <div id="fu-candidates" class="fu-box"></div>
+      </section>
+    </main>
+    <footer class="statusbar">
+      <strong role="status" id="fu-status">正在读取业务场景</strong>
+      <a href="/docs">接口文档</a>
+    </footer>
+  </div>
+</div></body>
+</html>

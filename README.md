@@ -19,3 +19,7 @@ docker compose down --remove-orphans
 ```
 
 `GET /api/scenarios` 列出场景，`GET /api/replay/{id}` 返回各阶段结果与摘要校验值，`GET /api/evidence/{id}` 导出证据，`/docs` 提供接口说明。工作台只读取本地业务数据，回放不改写源记录。
+
+## 来电追问工作台
+
+打开 <http://localhost:18206/follow-up>，为证据不足的来电选择单次追问。`GET /api/follow-up/{id}` 返回首选追问、两侧答复覆盖与候选状态；`POST /api/follow-up/{id}/answer` 登记客户答有/答无并重算，答复后给获准原话，证据不足则转人工。越权公告与来电之后发布的公告都不会进入选题。
