@@ -1,0 +1,568 @@
+{
+  "queries": [
+    {
+      "id": "baseline",
+      "label": "宁波家宽 · 光猫 LOS 灯长红",
+      "speech": "家里光猫 LOS 红灯，optical signal down",
+      "market": "宁波",
+      "plan": "家宽",
+      "channel": "电话",
+      "audience": "住宅客户",
+      "locale": "中英混用",
+      "at": "2026-11-29T09:45:00+08:00",
+      "expected": [
+        "BND-121@华东服务#1",
+        "BND-233@华东服务#1",
+        "BND-328@华东服务#1"
+      ]
+    },
+    {
+      "id": "exception",
+      "label": "杭州商户 · 无法确认故障灯",
+      "speech": "internet lost，没看过路由器，不是红灯",
+      "market": "杭州",
+      "plan": "商宽",
+      "channel": "电话",
+      "audience": "住宅客户",
+      "locale": "英文",
+      "at": "2026-11-29T10:27:00+08:00"
+    },
+    {
+      "id": "billing",
+      "label": "账单专线 · 自动扣款未授权",
+      "speech": "想查 auto debit 自动扣款",
+      "market": "杭州",
+      "plan": "家宽",
+      "channel": "在线",
+      "audience": "住宅客户",
+      "locale": "普通话",
+      "at": "2026-11-29T10:00:00+08:00",
+      "expected": [
+        "PAY-25@华东服务#1"
+      ]
+    }
+  ],
+  "phrasebook": [
+    {
+      "concept": "光信号",
+      "phrases": [
+        "LOS",
+        "红灯",
+        "optical signal down",
+        "fiber alarm",
+        "光信号故障"
+      ]
+    },
+    {
+      "concept": "设备重启",
+      "phrases": [
+        "power cycle",
+        "重启光猫",
+        "断电重启"
+      ]
+    },
+    {
+      "concept": "自动扣款",
+      "phrases": [
+        "auto debit",
+        "自动扣款",
+        "自动代扣"
+      ]
+    },
+    {
+      "concept": "楼内检修",
+      "phrases": [
+        "楼道施工",
+        "building maintenance",
+        "物业施工"
+      ]
+    }
+  ],
+  "bulletins": [
+    {
+      "key": "BND-121",
+      "title": "光猫 LOS 红灯诊断",
+      "seq": 1,
+      "cohort": "华东服务",
+      "announce": "2026-08-15T08:00:00+08:00",
+      "effective": "2026-08-16T00:00:00+08:00",
+      "scope": {
+        "markets": {
+          "allow": [
+            "杭州",
+            "宁波"
+          ]
+        },
+        "plans": {
+          "allow": [
+            "家宽"
+          ]
+        },
+        "channels": {
+          "allow": [
+            "电话",
+            "在线"
+          ]
+        },
+        "audiences": {
+          "allow": [
+            "住宅客户"
+          ]
+        }
+      },
+      "examples": [
+        "家里光猫 LOS 红灯",
+        "optical signal down"
+      ],
+      "concepts": [
+        "光信号"
+      ],
+      "ready_for_call": true,
+      "script": "请确认光猫 LOS 灯是否持续红色，保持原有接线，先读取机器指示灯。"
+    },
+    {
+      "key": "BND-233",
+      "title": "光信号报修单回填",
+      "seq": 1,
+      "cohort": "华东服务",
+      "announce": "2026-08-15T08:00:00+08:00",
+      "effective": "2026-08-16T00:00:00+08:00",
+      "scope": {
+        "markets": {
+          "allow": [
+            "杭州",
+            "宁波"
+          ]
+        },
+        "plans": {
+          "allow": [
+            "家宽"
+          ]
+        },
+        "channels": {
+          "allow": [
+            "电话",
+            "在线"
+          ]
+        },
+        "audiences": {
+          "allow": [
+            "住宅客户"
+          ]
+        }
+      },
+      "examples": [
+        "家里光猫 LOS 红灯 optical signal down"
+      ],
+      "concepts": [
+        "光信号"
+      ],
+      "ready_for_call": true,
+      "script": "确认告警后请告知装机地址和光猫背面的设备编号。我们将提交线路现场核验。"
+    },
+    {
+      "key": "BND-328",
+      "title": "装维工单受理",
+      "seq": 1,
+      "cohort": "华东服务",
+      "announce": "2026-08-15T08:00:00+08:00",
+      "effective": "2026-08-16T00:00:00+08:00",
+      "scope": {
+        "markets": {
+          "allow": [
+            "杭州",
+            "宁波"
+          ]
+        },
+        "plans": {
+          "allow": [
+            "家宽"
+          ]
+        },
+        "channels": {
+          "allow": [
+            "电话",
+            "在线"
+          ]
+        },
+        "audiences": {
+          "allow": [
+            "住宅客户"
+          ]
+        }
+      },
+      "examples": [
+        "optical signal down",
+        "光猫 LOS 红灯"
+      ],
+      "concepts": [
+        "光信号"
+      ],
+      "ready_for_call": true,
+      "script": "如红灯仍持续，我们会安排装维工程师检查入户光路，并以受理短信中的时间段为准。"
+    },
+    {
+      "key": "BND-442",
+      "title": "物业检修后的 LOS 来电",
+      "seq": 1,
+      "cohort": "华东服务",
+      "announce": "2026-08-15T08:00:00+08:00",
+      "effective": "2026-08-16T00:00:00+08:00",
+      "scope": {
+        "markets": {
+          "allow": [
+            "杭州",
+            "宁波"
+          ]
+        },
+        "plans": {
+          "allow": [
+            "家宽"
+          ]
+        },
+        "channels": {
+          "allow": [
+            "电话",
+            "在线"
+          ]
+        },
+        "audiences": {
+          "allow": [
+            "住宅客户"
+          ]
+        }
+      },
+      "examples": [
+        "家里光猫 LOS 红灯 optical signal down"
+      ],
+      "concepts": [
+        "光信号",
+        "楼内检修"
+      ],
+      "ready_for_call": true,
+      "script": "请询问物业施工是否已经结束。",
+      "confirm_before_reading": [
+        "楼内检修"
+      ]
+    },
+    {
+      "key": "BND-710",
+      "title": "光猫循环供电试验",
+      "seq": 1,
+      "cohort": "华东服务",
+      "announce": "2026-08-15T08:00:00+08:00",
+      "effective": "2026-08-16T00:00:00+08:00",
+      "scope": {
+        "markets": {
+          "allow": [
+            "杭州",
+            "宁波"
+          ]
+        },
+        "plans": {
+          "allow": [
+            "家宽"
+          ]
+        },
+        "channels": {
+          "allow": [
+            "电话",
+            "在线"
+          ]
+        },
+        "audiences": {
+          "allow": [
+            "住宅客户"
+          ]
+        }
+      },
+      "examples": [
+        "光猫 los 红灯 power cycle"
+      ],
+      "concepts": [
+        "光信号",
+        "设备重启"
+      ],
+      "ready_for_call": true,
+      "script": "请先确认设备是否已经重启过。",
+      "confirm_before_reading": [
+        "设备重启"
+      ]
+    },
+    {
+      "key": "ENT-210",
+      "title": "商企网关离线监测",
+      "seq": 1,
+      "cohort": "华东服务",
+      "announce": "2026-08-15T08:00:00+08:00",
+      "effective": "2026-08-16T00:00:00+08:00",
+      "scope": {
+        "markets": {
+          "allow": [
+            "杭州",
+            "宁波"
+          ]
+        },
+        "plans": {
+          "allow": [
+            "商宽"
+          ]
+        },
+        "channels": {
+          "allow": [
+            "电话",
+            "在线"
+          ]
+        },
+        "audiences": {
+          "allow": [
+            "企业联络人"
+          ]
+        }
+      },
+      "examples": [
+        "internet lost",
+        "red alarm"
+      ],
+      "concepts": [
+        "光信号"
+      ],
+      "ready_for_call": true,
+      "script": "不适用于住宅宽带的商企联络凭据 CORP-LINK-7。"
+    },
+    {
+      "key": "BND-219",
+      "title": "内部问询备忘",
+      "seq": 1,
+      "cohort": "华东服务",
+      "announce": "2026-08-15T08:00:00+08:00",
+      "effective": "2026-08-16T00:00:00+08:00",
+      "scope": {
+        "markets": {
+          "allow": [
+            "杭州",
+            "宁波"
+          ]
+        },
+        "plans": {
+          "allow": [
+            "家宽"
+          ]
+        },
+        "channels": {
+          "allow": [
+            "电话",
+            "在线"
+          ]
+        },
+        "audiences": {
+          "allow": [
+            "住宅客户"
+          ]
+        }
+      },
+      "examples": [
+        "optical signal down"
+      ],
+      "concepts": [
+        "光信号"
+      ],
+      "ready_for_call": false,
+      "script": "内线保密标签 STAFF-NOTE-9。"
+    },
+    {
+      "key": "BND-121",
+      "title": "下月新版确认步骤",
+      "seq": 2,
+      "cohort": "华东服务",
+      "announce": "2026-12-01T08:00:00+08:00",
+      "effective": "2026-08-16T00:00:00+08:00",
+      "scope": {
+        "markets": {
+          "allow": [
+            "杭州",
+            "宁波"
+          ]
+        },
+        "plans": {
+          "allow": [
+            "家宽"
+          ]
+        },
+        "channels": {
+          "allow": [
+            "电话",
+            "在线"
+          ]
+        },
+        "audiences": {
+          "allow": [
+            "住宅客户"
+          ]
+        }
+      },
+      "examples": [
+        "光猫 los 红灯"
+      ],
+      "concepts": [
+        "光信号"
+      ],
+      "ready_for_call": true,
+      "script": "新版开场白。"
+    },
+    {
+      "key": "PAY-25",
+      "title": "自动扣款账户核对",
+      "seq": 1,
+      "cohort": "华东服务",
+      "announce": "2026-08-15T08:00:00+08:00",
+      "effective": "2026-08-16T00:00:00+08:00",
+      "scope": {
+        "markets": {
+          "allow": [
+            "杭州",
+            "宁波"
+          ]
+        },
+        "plans": {
+          "allow": [
+            "家宽"
+          ]
+        },
+        "channels": {
+          "allow": [
+            "电话",
+            "在线"
+          ]
+        },
+        "audiences": {
+          "allow": [
+            "住宅客户"
+          ]
+        }
+      },
+      "examples": [
+        "auto debit 自动扣款"
+      ],
+      "concepts": [
+        "自动扣款"
+      ],
+      "ready_for_call": true,
+      "script": "请登录官方营业厅检查代扣绑定状态，再选择解绑或重新绑定。"
+    }
+  ],
+  "reviews": [
+    {
+      "audit": "抽检单-00",
+      "reviewed": "2026-10-02",
+      "plan": "家宽",
+      "signal": 0.89,
+      "accepted": true
+    },
+    {
+      "audit": "抽检单-01",
+      "reviewed": "2026-10-07",
+      "plan": "家宽",
+      "signal": 0.91,
+      "accepted": true
+    },
+    {
+      "audit": "抽检单-02",
+      "reviewed": "2026-10-11",
+      "plan": "家宽",
+      "signal": 0.95,
+      "accepted": true
+    },
+    {
+      "audit": "抽检单-03",
+      "reviewed": "2026-10-13",
+      "plan": "家宽",
+      "signal": 0.8,
+      "accepted": false
+    },
+    {
+      "audit": "抽检单-04",
+      "reviewed": "2026-11-10",
+      "plan": "家宽",
+      "signal": 0.75,
+      "accepted": true
+    },
+    {
+      "audit": "抽检单-05",
+      "reviewed": "2026-11-12",
+      "plan": "家宽",
+      "signal": 0.99,
+      "accepted": true
+    },
+    {
+      "audit": "抽检单-06",
+      "reviewed": "2026-11-14",
+      "plan": "家宽",
+      "signal": 0.9,
+      "accepted": true
+    },
+    {
+      "audit": "抽检单-07",
+      "reviewed": "2026-12-02",
+      "plan": "家宽",
+      "signal": 0.78,
+      "accepted": false
+    },
+    {
+      "audit": "抽检单-08",
+      "reviewed": "2026-10-06",
+      "plan": "家宽",
+      "signal": 0.59,
+      "accepted": true
+    },
+    {
+      "audit": "抽检单-09",
+      "reviewed": "2026-10-08",
+      "plan": "家宽",
+      "signal": 0.58,
+      "accepted": false
+    },
+    {
+      "audit": "抽检单-10",
+      "reviewed": "2026-10-18",
+      "plan": "家宽",
+      "signal": 0.56,
+      "accepted": false
+    },
+    {
+      "audit": "抽检单-11",
+      "reviewed": "2026-11-08",
+      "plan": "家宽",
+      "signal": 0.69,
+      "accepted": true
+    },
+    {
+      "audit": "抽检单-12",
+      "reviewed": "2026-11-16",
+      "plan": "家宽",
+      "signal": 0.48,
+      "accepted": false
+    },
+    {
+      "audit": "抽检单-13",
+      "reviewed": "2026-11-18",
+      "plan": "家宽",
+      "signal": 0.31,
+      "accepted": false
+    },
+    {
+      "audit": "抽检单-14",
+      "reviewed": "2026-11-20",
+      "plan": "家宽",
+      "signal": 0.37,
+      "accepted": false
+    },
+    {
+      "audit": "抽检单-15",
+      "reviewed": "2026-10-29",
+      "plan": "家宽",
+      "signal": 0.15,
+      "accepted": false
+    }
+  ]
+}
